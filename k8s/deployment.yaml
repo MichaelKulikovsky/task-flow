@@ -6,7 +6,7 @@ metadata:
   labels:
     app: taskflow
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: taskflow
@@ -25,7 +25,7 @@ spec:
             - name: TEAM_NAME
               value: "Team Michael"
             - name: APP_MESSAGE
-              value: "Deployed with Argo CD"
+              value: "Updated through Git"
           readinessProbe:
             httpGet:
               path: /api/health
