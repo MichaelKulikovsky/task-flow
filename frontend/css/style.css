@@ -133,6 +133,15 @@ h2 {
 .health.ok::before { background: #10b981; }
 .health.down::before { background: var(--danger); }
 
+.team-banner {
+  margin: 0;
+  padding: 10px 16px;
+  text-align: center;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+}
+
 /* ===== Stats ===== */
 .stats {
   display: grid;

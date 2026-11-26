@@ -23,6 +23,7 @@
   const $ = (id) => document.getElementById(id);
   const el = {
     health: $('health'),
+    teamBanner: $('team-banner'),
     list: $('task-list'),
     loading: $('loading'),
     empty: $('empty'),
@@ -282,8 +283,11 @@
   async function checkHealth() {
     try {
       const health = await api.health();
-      el.health.textContent = `API ${health.status} · v${health.version}`;
+      el.health.textContent = `API ${health.status} · v${health.version} · ${health.pod}`;
       el.health.className = 'health ok';
+      const banner = [health.team, health.message].filter(Boolean).join(' · ');
+      el.teamBanner.textContent = banner;
+      el.teamBanner.hidden = !banner;
     } catch (err) {
       el.health.textContent = 'API unavailable';
       el.health.className = 'health down';
